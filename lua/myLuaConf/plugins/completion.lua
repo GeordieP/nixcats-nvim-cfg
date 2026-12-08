@@ -3,6 +3,40 @@ local load_w_after = function(name)
   vim.cmd.packadd(name .. '/after')
 end
 
+-- TODO: 1796705804132 This is not working just yet.
+local auto_show_filetypes = {
+  lua = true,
+  python = true,
+  rust = true,
+  go = true,
+  c = true,
+  cpp = true,
+  cs = true,
+  zig = true,
+  java = true,
+  javascript = true,
+  typescript = true,
+  javascriptreact = true,
+  typescriptreact = true,
+  vue = true,
+  svelte = true,
+  html = true,
+  css = true,
+  scss = true,
+  astro = true,
+  sh = true,
+  php = true,
+  ruby = true,
+  sql = true,
+  json = true,
+  yaml = true,
+  toml = true,
+  ron = true,
+  nix = true,
+  kdl = true,
+  sql = true,
+}
+
 return {
   {
     "cmp-cmdline",
@@ -22,6 +56,12 @@ return {
     after = function (_)
       local luasnip = require 'luasnip'
       require('luasnip.loaders.from_vscode').lazy_load()
+
+      -- TODO: 1796705804132 This is not working just yet.
+      -- require('luasnip.loaders.from_lua').lazy_load({
+      --   paths = { vim.fn.stdpath("config") .. "/lua/snippets" },
+      -- })
+
       luasnip.config.setup {}
 
       local ls = require('luasnip')
@@ -54,7 +94,10 @@ return {
           enabled = true,
           completion = {
             menu = {
-              auto_show = true,
+              -- -- TODO: 1796705804132 This is not working just yet.
+              -- auto_show = function ()
+              --   return auto_show_filetypes[vim.bo.filetype] == true
+              -- end,
             },
             list = {
               selection = { preselect = true, auto_insert = false }
@@ -85,6 +128,7 @@ return {
         },
         completion = {
           menu = {
+            auto_show = true,
             draw = {
               treesitter = { 'lsp' },
               components = {
@@ -117,7 +161,13 @@ return {
           end,
         },
         sources = {
-          default = { 'lsp', 'path', 'snippets', 'buffer', 'omni' },
+          default = {
+            'lsp',
+            'path',
+            'snippets',
+            'omni',
+            -- 'buffer', -- INFO: disabling this dec-7-2026, I don't find it useful very often; would rather jump to & copy an existing label/string than autocomplete it
+          },
           providers = {
             path = {
               score_offset = 50,
