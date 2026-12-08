@@ -296,6 +296,8 @@ return {
                 { "Cloak: Preview Line", "CloakPreviewLine" },
                 { "Enable line wrapping", "set wrap" },
                 { "Disable line wrapping", "set nowrap" },
+                { "cmp enable for current buffer", "lua vim.b.completion = true" },
+                { "cmp disable for current buffer", "lua vim.b.completion = false" },
 
                 -- NOTE: 1775243330745 duplicate; make font changing available on the top level menu
                 { "Change font...          => GUI clients like Neovide only", "Telescope menu gui_font" },
